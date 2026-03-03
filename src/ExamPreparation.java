@@ -1,19 +1,26 @@
 public class ExamPreparation extends PlanItem {
 
-    public ExamPreparation(String title, int daysUntil, int estimatedHours) {
-        super(title, daysUntil, estimatedHours);
+    private Course course;
+
+    public ExamPreparation(String title, Course course, int estimatedHours, int daysUntilDue) {
+        super(title, estimatedHours, daysUntilDue);
+        this.course = course;
     }
 
     @Override
     public int calculateUrgency() {
         if (completed) return 0;
-        return (10 - daysUntil) + estimatedHours;
+        return (10 - daysUntilDue) + estimatedHours;
     }
 
     @Override
     public String getDetails() {
-        return "[Exam Prep] " + title +
-                " | Study hours: " + estimatedHours +
-                " | Urgency: " + calculateUrgency();
+        return "ExamPreparation{title='" + title +
+                "', course='" + course.getName() +
+                "', estHours=" + estimatedHours +
+                ", dueIn=" + daysUntilDue +
+                ", completed=" + completed +
+                ", urgency=" + calculateUrgency() +
+                "}";
     }
 }

@@ -1,36 +1,43 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        List<PlanItem> items = new ArrayList<>();
 
-        items.add(new Assignment("Math Homework", 2, 3));
-        items.add(new ExamPreparation("Calculus Midterm", 5, 10));
-        items.add(new ClubEvent("Debate Club", 1, 2));
+        Course oop = new Course("OOP", "Miss Ajar", 6);
+        Course math = new Course("Math", "MR HUSEIN", 5);
 
-        items.get(0).markCompleted();
+        List<PlanItem> planner = new ArrayList<>();
 
-        System.out.println("---- All Plan Items ----");
-        for (PlanItem item : items) {
+        planner.add(new AssignmentTask("Lab 2", oop, 3, 1));
+        planner.add(new AssignmentTask("Homework 5", math, 2, 4));
+        planner.add(new ExamPreparation("Midterm Prep", oop, 10, 3));
+
+        planner.get(1).markCompleted();
+
+        System.out.println("----- ALL ITEMS -----");
+
+        for (PlanItem item : planner) {
             System.out.println(item.getDetails());
         }
 
         int totalHours = 0;
-        for (PlanItem item : items) {
+        for (PlanItem item : planner) {
             if (!item.isCompleted()) {
                 totalHours += item.getEstimatedHours();
             }
         }
 
-        System.out.println("\nTotal Remaining Hours: " + totalHours);
+        System.out.println("\nTotal remaining hours: " + totalHours);
+        PlanItem mostUrgent = planner.get(0);
 
-        PlanItem mostUrgent = items.get(0);
-        for (PlanItem item : items) {
+        for (PlanItem item : planner) {
             if (item.calculateUrgency() > mostUrgent.calculateUrgency()) {
                 mostUrgent = item;
             }
         }
 
-        System.out.println("Most Urgent: " + mostUrgent.getDetails());
+        System.out.println("\nMost urgent item:");
+        System.out.println(mostUrgent.getDetails());
     }
 }

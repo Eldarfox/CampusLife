@@ -1,13 +1,14 @@
 public abstract class PlanItem {
+
     protected String title;
-    protected int daysUntil;
     protected int estimatedHours;
+    protected int daysUntilDue;
     protected boolean completed;
 
-    public PlanItem(String title, int daysUntil, int estimatedHours) {
+    public PlanItem(String title, int estimatedHours, int daysUntilDue) {
         this.title = title;
-        this.daysUntil = daysUntil;
         this.estimatedHours = estimatedHours;
+        this.daysUntilDue = daysUntilDue;
         this.completed = false;
     }
 
@@ -24,5 +25,6 @@ public abstract class PlanItem {
     }
 
     public abstract int calculateUrgency();
+
     public abstract String getDetails();
 }
